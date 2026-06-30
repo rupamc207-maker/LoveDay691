@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rupam & Rishika">
+<meta name="theme-color" content="#3a1a28">
+<title>Rupam & Rishika 💕</title>
+
+<!-- ══ APP ICON / HOME-SCREEN LOGO ══
+     Drop your own square image (ideally 512×512px, PNG) into the same folder as this
+     file and name it "icon.png" — that's it, no other changes needed.
+     This single file covers: the home-screen icon after "Add to Home Screen" on iOS
+     and Android, and the browser tab favicon. -->
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;500;600;700&display=swap');
+
+  :root {
+    --rose:       #e8849a;
+    --rose-light: #f7c5d0;
+    --rose-pale:  rgba(247,197,208,0.14);
+    --blush:      #fdf0f4;
+    --mauve:      #c47a8a;
+    --mauve-dark: var(--gold-soft);
+    --cream:      rgba(255,255,255,0.05);
+    --text:       #f3e3e8;
+    --text-soft:  rgba(243,227,232,0.62);
+    --white:      rgba(255,255,255,0.07);
+    --shadow:     rgba(0,0,0,0.28);
+
+    /* ── sophisticated dark-romantic backdrop ── */
+    --ink:        #211119;
+    --ink-soft:   #2c1620;
+    --plum:       #3a1a28;
+    --gold:       #d6a455;
+    --gold-soft:  #e8c98a;
+    --glass:      rgba(255,255,255,0.06);
+    --glass-line: rgba(230,180,150,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { background: var(--ink); }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background: var(--ink);
+  }
+
+  /* ── ambient gradient-mesh backdrop ── */
+  .bg-mesh {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 8%,  rgba(232,132,154,0.35), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 90% 18%, rgba(214,164,85,0.22), transparent 60%),
+      radial-gradient(ellipse 65% 55% at 50% 95%, rgba(196,122,138,0.30), transparent 65%),
+      linear-gradient(160deg, var(--ink) 0%, var(--plum) 55%, var(--ink-soft) 100%);
+    background-size: 200% 200%;
+    animation: meshDrift 22s ease-in-out infinite alternate;
+  }
+  @keyframes meshDrift {
+    0%   { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%; }
+    100% { background-position: 8% 6%, 92% 12%, 46% 92%, 0% 0%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bg-mesh { animation: none; }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, rgba(58,26,40,0.92) 0%, rgba(33,17,25,0.92) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--gold-soft);
+    text-align: center;
+    padding: 24px 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    border-bottom: 1px solid var(--glass-line);
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #fbe9ee;
+  }
+  .header p { font-size: 0.8rem; opacity: 0.85; margin-top: 3px; color: var(--gold-soft); letter-spacing: 0.3px; }
+
+  /* ── NAV ── */
+  .nav {
+    display: flex;
+    background: rgba(44,22,32,0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--glass-line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 88px;
+    z-index: 99;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex: 1;
+    min-width: 72px;
+    padding: 10px 8px 8px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.68rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: rgba(247,200,210,0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+  }
+  .nav-btn .icon { font-size: 1.3rem; }
+  .nav-btn.active { color: var(--gold-soft); border-bottom-color: var(--gold); }
+
+  /* ── MAIN ── */
+  main { padding: 16px; max-width: 480px; margin: 0 auto; }
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+    border: 1px solid var(--glass-line);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold-soft);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: white;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--rose);
+    color: var(--rose);
+  }
+  .btn-full { display: block; width: 100%; margin-top: 12px; }
+
+  /* ── LOVE MESSAGES ── */
+  .message-box {
+    background: linear-gradient(135deg, rgba(232,132,154,0.16), rgba(214,164,85,0.12));
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--gold-soft);
+    line-height: 1.65;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border: 1px solid var(--glass-line);
+  }
+  .sender-tag {
+    display: inline-block;
+    background: var(--rose-light);
+    color: var(--mauve-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* ── CHAT (WhatsApp/Instagram-style thread) ── */
+  #page-chat { padding: 0; max-width: 100%; }
+  .chat-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 14px 14px 6px;
+    min-height: calc(100vh - 88px - 64px - 64px);
+    display: flex;
+    flex-direction: column;
+  }
+  .chat-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+  }
+  .chat-day-divider {
+    text-align: center;
+    margin: 16px 0 10px;
+  }
+  .chat-day-divider span {
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    color: var(--text-soft);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+  .chat-row {
+    display: flex;
+    margin: 3px 0;
+  }
+  .chat-row.out { justify-content: flex-end; }
+  .chat-row.in { justify-content: flex-start; }
+  .chat-bubble {
+    max-width: 76%;
+    padding: 9px 13px;
+    border-radius: 18px;
+    font-size: 0.9rem;
+    line-height: 1.42;
+    position: relative;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    word-wrap: break-word;
+    animation: chatPop 0.22s ease;
+  }
+  @keyframes chatPop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .chat-bubble-out {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: #fff;
+    border-bottom-right-radius: 5px;
+  }
+  .chat-bubble-in {
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    color: var(--text);
+    border-bottom-left-radius: 5px;
+  }
+  .chat-row.out .chat-bubble { border-bottom-right-radius: 5px; }
+  .chat-bubble-text { white-space: pre-wrap; }
+  .chat-bubble-meta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: flex-end;
+    margin-top: 3px;
+    font-size: 0.62rem;
+    opacity: 0.75;
+  }
+  .chat-bubble-out .chat-bubble-meta { color: rgba(255,255,255,0.85); }
+  .chat-bubble-in .chat-bubble-meta { color: var(--text-soft); }
+  .chat-tick { font-size: 0.78rem; letter-spacing: -2px; margin-left: 1px; }
+  .chat-tick.seen { color: #6ec8ff; opacity: 1; -webkit-text-stroke: 0; }
+  .chat-bubble-img {
+    max-width: 100%;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 4px;
+    cursor: pointer;
+  }
+  .chat-bubble-voice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 170px;
+  }
+  .chat-bubble-voice audio { height: 32px; max-width: 190px; }
+  .chat-bubble-voice audio::-webkit-media-controls-panel { background: transparent; }
+  .chat-del-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    opacity: 0.55;
+    font-size: 0.7rem;
+    cursor: pointer;
+    margin-left: 6px;
+  }
+  .chat-del-btn:hover { opacity: 1; }
+  .chat-typing-row { margin: 3px 0 8px; }
+  .chat-typing-bubble { display: flex; align-items: center; gap: 4px; padding: 11px 14px; }
+  .typing-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--text-soft);
+    animation: typingBounce 1.1s infinite ease-in-out;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+  .chat-composer {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(44,22,32,0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--glass-line);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .chat-attach-btn {
+    flex-shrink: 0;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-line);
+    background: var(--glass);
+    color: var(--text);
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .chat-attach-btn.recording { background: var(--rose); border-color: var(--rose); animation: recPulse 1s infinite; }
+  @keyframes recPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(232,132,154,0.5); } 50% { box-shadow: 0 0 0 7px rgba(232,132,154,0); } }
+  .chat-input {
+    flex: 1;
+    resize: none;
+    max-height: 110px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-line);
+    background: var(--glass);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    padding: 9px 14px;
+    line-height: 1.4;
+  }
+  .chat-input:focus { border-color: var(--rose); }
+  .chat-send-btn {
+    flex-shrink: 0;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px var(--shadow);
+  }
+  .chat-send-btn:active { transform: scale(0.93); }
+  .chat-empty {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    margin-top: 60px;
+  }
+  .chat-empty .es-icon { font-size: 2.5rem; margin-bottom: 8px; display:block; }
+
+  /* ── MOOD ── */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .mood-btn {
+    background: var(--rose-pale);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .mood-btn .mood-emoji { font-size: 1.8rem; display: block; }
+  .mood-btn .mood-label { font-size: 0.72rem; color: var(--text-soft); margin-top: 4px; font-weight: 600; }
+  .mood-btn.selected, .mood-btn:active {
+    border-color: var(--rose);
+    background: var(--rose-light);
+    transform: scale(1.05);
+  }
+  .mood-note {
+    width: 100%;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 12px;
+    padding: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    resize: none;
+    outline: none;
+    min-height: 70px;
+    background: var(--cream);
+  }
+  .mood-note:focus { border-color: var(--rose); }
+  .mood-history { margin-top: 8px; }
+  .mood-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--rose-pale);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+  }
+  .mood-entry-emoji { font-size: 1.4rem; }
+  .mood-entry-info { flex: 1; }
+  .mood-entry-who { font-weight: 700; color: var(--rose); font-size: 0.75rem; }
+  .mood-entry-note { color: var(--text-soft); }
+  .mood-entry-time { font-size: 0.7rem; color: var(--text-soft); opacity: 0.7; }
+
+  /* ── QUIZ ── */
+  .quiz-question {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 9px; }
+  .quiz-opt {
+    background: var(--rose-pale);
+    border: 2px solid var(--rose-light);
+    border-radius: 14px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: var(--text);
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .quiz-opt:active { transform: scale(0.98); }
+  .quiz-opt.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+  .quiz-opt.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+  .quiz-opt.reveal { background: #d4edda; border-color: #28a745; color: #155724; }
+  .quiz-result {
+    text-align: center;
+    padding: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 14px;
+    margin-top: 12px;
+  }
+  .quiz-score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--rose);
+    text-align: center;
+    margin: 8px 0;
+  }
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .quiz-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--rose-light);
+  }
+  .quiz-dot.done { background: var(--rose); }
+  .quiz-dot.current { background: var(--mauve); }
+
+  /* ── COUNTDOWN ── */
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .countdown-block {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+    color: white;
+  }
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .countdown-label { font-size: 0.65rem; opacity: 0.85; margin-top: 3px; font-weight: 600; }
+  .anniversary-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    color: var(--text);
+    background: var(--cream);
+    margin-bottom: 10px;
+  }
+  .anniversary-input:focus { border-color: var(--rose); }
+
+  /* ── REACTIONS ── */
+  .reaction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .reaction-card {
+    border-radius: 18px;
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .reaction-card:active { transform: scale(0.96); }
+  .reaction-card .r-emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .reaction-card .r-label { font-size: 0.78rem; font-weight: 700; }
+  .reaction-miss { background: #fce4ec; border-color: #f06292; color: #880e4f; }
+  .reaction-love { background: #fce4ec; border-color: #e91e63; color: #880e4f; }
+  .reaction-kiss { background: #f3e5f5; border-color: #ce93d8; color: #4a148c; }
+  .reaction-naughty { background: #fff3e0; border-color: #ffb74d; color: #e65100; }
+  .reaction-card .r-count {
+    position: absolute;
+    top: 8px; right: 10px;
+    background: var(--rose);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+  .reaction-log {
+    margin-top: 14px;
+    max-height: 180px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .reaction-log-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--rose-pale);
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+  }
+  .reaction-log-item .rl-emoji { font-size: 1.2rem; }
+  .reaction-log-item .rl-info { flex: 1; }
+  .reaction-log-item .rl-who { font-weight: 700; color: var(--rose); font-size: 0.72rem; }
+  .reaction-log-item .rl-time { font-size: 0.68rem; color: var(--text-soft); opacity: 0.7; }
+
+  /* ── POPUP TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(200,100,120,0.35);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── WHO SECTION ── */
+  .who-toggle {
+    display: flex;
+    background: var(--rose-pale);
+    border-radius: 50px;
+    padding: 3px;
+    margin-bottom: 14px;
+  }
+  .who-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-soft);
+    transition: all 0.2s;
+  }
+  .who-btn.active {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: white;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .who-btn.locked {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+  .who-btn.locked:hover { color: var(--text-soft); }
+
+  /* ── HEART FLOAT ── */
+  .heart-float {
+    position: fixed;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 9998;
+    animation: floatUp 1.2s ease forwards;
+  }
+  @keyframes floatUp {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
+  }
+
+  /* ── SPECIAL DATES LIST ── */
+  .date-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    background: var(--rose-pale);
+    border-radius: 14px;
+    margin-bottom: 8px;
+  }
+  .date-item .di-icon { font-size: 1.4rem; }
+  .date-item .di-info { flex: 1; }
+  .date-item .di-name { font-weight: 700; font-size: 0.88rem; }
+  .date-item .di-date { font-size: 0.75rem; color: var(--text-soft); }
+  .date-item .di-days {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--rose);
+    text-align: right;
+  }
+  .add-date-form { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .add-date-form input, .add-date-form select {
+    padding: 10px 14px;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    background: var(--cream);
+    color: var(--text);
+    outline: none;
+  }
+  .add-date-form input:focus, .add-date-form select:focus { border-color: var(--rose); }
+  .show-add-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 2px dashed var(--rose-light);
+    border-radius: 14px;
+    padding: 10px 14px;
+    width: 100%;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .show-add-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+  .section-sub {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+  }
+  .empty-state .es-icon { font-size: 2.5rem; margin-bottom: 8px; }
+
+  /* ── CUSTOM MESSAGE COMPOSER ── */
+  .compose-box {
+    width: 100%;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    resize: none;
+    outline: none;
+    min-height: 80px;
+    background: var(--cream);
+    margin-bottom: 10px;
+  }
+  .compose-box:focus { border-color: var(--rose); }
+  .saved-msg-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .saved-msg-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--rose-pale);
+    border-radius: 12px;
+    font-size: 0.85rem;
+  }
+  .saved-msg-item .smi-text { flex: 1; color: var(--text); line-height: 1.45; }
+  .saved-msg-item .smi-meta { font-size: 0.68rem; color: var(--text-soft); margin-top: 4px; }
+  .smi-del {
+    background: none; border: none; cursor: pointer;
+    font-size: 0.75rem; color: var(--text-soft); flex-shrink: 0;
+    padding: 2px 4px;
+  }
+  .tab-toggle {
+    display: flex;
+    background: var(--rose-pale);
+    border-radius: 14px;
+    padding: 3px;
+    margin-bottom: 12px;
+    gap: 3px;
+  }
+  .tab-toggle button {
+    flex: 1;
+    padding: 8px 4px;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.76rem;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-toggle button.active {
+    background: var(--white);
+    color: var(--rose);
+    box-shadow: 0 2px 6px var(--shadow);
+  }
+
+  /* ── PHOTO GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .gallery-item {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: var(--rose-pale);
+    border: 1px solid var(--rose-light);
+  }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery-item .gi-cap {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+    color: white;
+    font-size: 0.68rem;
+    padding: 14px 8px 6px;
+  }
+  .gallery-item .gi-del {
+    position: absolute;
+    top: 6px; right: 6px;
+    background: rgba(0,0,0,0.45);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .upload-area {
+    border: 2px dashed var(--rose-light);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .upload-area:hover { border-color: var(--rose); color: var(--rose); }
+  .gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 9997;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .gallery-lightbox.show { display: flex; }
+  .gallery-lightbox img { max-width: 100%; max-height: 75vh; border-radius: 12px; }
+  .gallery-lightbox .gl-cap { color: white; text-align: center; margin-top: 12px; font-size: 0.9rem; }
+  .gallery-lightbox .gl-close {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(255,255,255,0.15); color: white;
+    border: none; border-radius: 50%; width: 36px; height: 36px;
+    font-size: 1.1rem; cursor: pointer;
+  }
+
+  /* ── NOTES BOARD ── */
+  .note-input-row { display: flex; gap: 8px; }
+  .note-input-row textarea { flex: 1; }
+  .note-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .note-bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    position: relative;
+  }
+  .note-bubble.from-R { background: var(--rose-light); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .note-bubble.from-Ri { background: #e8d5f0; align-self: flex-end; border-bottom-right-radius: 4px; margin-left: auto; }
+  .note-bubble .nb-who { font-size: 0.68rem; font-weight: 700; opacity: 0.7; margin-bottom: 3px; }
+  .note-bubble .nb-time { font-size: 0.64rem; opacity: 0.6; margin-top: 4px; }
+  .note-bubble .nb-del {
+    position: absolute; top: -6px; right: -6px;
+    background: var(--mauve-dark); color: white; border: none;
+    border-radius: 50%; width: 18px; height: 18px; font-size: 0.6rem; cursor: pointer;
+  }
+
+  /* ── JOURNAL ── */
+  .journal-entry {
+    background: var(--rose-pale);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--rose);
+  }
+  .journal-entry .je-title { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--mauve-dark); font-size: 1rem; margin-bottom: 4px; }
+  .journal-entry .je-meta { font-size: 0.7rem; color: var(--text-soft); margin-bottom: 8px; }
+  .journal-entry .je-body { font-size: 0.88rem; line-height: 1.6; color: var(--text); white-space: pre-wrap; }
+  .journal-entry .je-del { background: none; border: none; color: var(--text-soft); font-size: 0.7rem; cursor: pointer; margin-top: 8px; }
+  .journal-form input, .journal-form textarea {
+    width: 100%;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    background: var(--cream);
+    color: var(--text);
+    outline: none;
+    margin-bottom: 8px;
+  }
+  .journal-form textarea { resize: none; min-height: 100px; }
+  .journal-form input:focus, .journal-form textarea:focus { border-color: var(--rose); }
+
+  /* ── VOICE NOTES ── */
+  .voice-record-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .record-btn {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: all 0.2s;
+  }
+  .record-btn.recording { background: #dc3545; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(220,53,69,0.5); } 50% { box-shadow: 0 0 0 10px rgba(220,53,69,0); } }
+  .record-status { font-size: 0.82rem; color: var(--text-soft); flex: 1; }
+  .voice-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .voice-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--rose-pale);
+    border-radius: 14px;
+  }
+  .voice-item audio { flex: 1; height: 34px; }
+  .voice-item .vi-meta { font-size: 0.68rem; color: var(--text-soft); white-space: nowrap; }
+  .voice-item .vi-del { background: none; border: none; cursor: pointer; font-size: 0.75rem; color: var(--text-soft); }
+
+  /* ── CYCLE TRACKER ── */
+  .cycle-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .cycle-stat {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    color: white;
+  }
+  .cycle-stat .cs-num { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; }
+  .cycle-stat .cs-label { font-size: 0.65rem; opacity: 0.9; margin-top: 2px; }
+  .cycle-log-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    background: var(--rose-pale);
+    border-radius: 14px;
+    margin-bottom: 8px;
+  }
+  .cycle-log-item .cli-icon { font-size: 1.3rem; }
+  .cycle-log-item .cli-info { flex: 1; }
+  .cycle-log-item .cli-dates { font-weight: 700; font-size: 0.85rem; }
+  .cycle-log-item .cli-len { font-size: 0.74rem; color: var(--text-soft); }
+  .cycle-form input, .cycle-form select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    background: var(--cream);
+    color: var(--text);
+    outline: none;
+    margin-bottom: 8px;
+  }
+  .cycle-form input:focus, .cycle-form select:focus { border-color: var(--rose); }
+  .cycle-form label { font-size: 0.78rem; color: var(--text-soft); display: block; margin-bottom: 4px; }
+
+  /* ── EXPENSE TRACKER ── */
+  .expense-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .expense-stat {
+    background: var(--rose-pale);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .expense-stat .es-num { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--rose); }
+  .expense-stat .es-lbl { font-size: 0.62rem; color: var(--text-soft); margin-top: 2px; }
+  .expense-form input, .expense-form select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--rose-light);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    background: var(--cream);
+    color: var(--text);
+    outline: none;
+    margin-bottom: 8px;
+  }
+  .expense-form input:focus, .expense-form select:focus { border-color: var(--rose); }
+  .expense-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    background: var(--rose-pale);
+    border-radius: 14px;
+    margin-bottom: 8px;
+  }
+  .expense-item .ei-icon { font-size: 1.3rem; }
+  .expense-item .ei-info { flex: 1; }
+  .expense-item .ei-title { font-weight: 700; font-size: 0.85rem; }
+  .expense-item .ei-meta { font-size: 0.72rem; color: var(--text-soft); }
+  .expense-item .ei-amt { font-weight: 700; color: var(--rose); font-size: 0.9rem; text-align: right; }
+  .expense-item .ei-del { background: none; border: none; cursor: pointer; font-size: 0.7rem; color: var(--text-soft); display: block; margin-top: 4px; }
+
+  /* ── LOGIN SCREEN ── */
+  .login-overlay {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 20% 10%, rgba(232,132,154,0.35), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 88% 20%, rgba(214,164,85,0.25), transparent 60%),
+      linear-gradient(160deg, var(--ink) 0%, var(--plum) 60%, var(--ink-soft) 100%);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .login-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-line);
+    border-radius: 26px;
+    padding: 36px 26px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  .login-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #fbe9ee;
+    margin-bottom: 6px;
+  }
+  .login-card p.login-sub { font-size: 0.85rem; color: var(--text-soft); margin-bottom: 22px; }
+  .login-who-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .login-who-btn {
+    background: var(--rose-pale);
+    border: 1.5px solid var(--glass-line);
+    border-radius: 16px;
+    padding: 16px 8px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .login-who-btn .lwb-emoji { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+  .login-who-btn.selected { border-color: var(--gold); background: rgba(214,164,85,0.18); transform: scale(1.04); }
+  .login-code-input {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid var(--glass-line);
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.3rem;
+    text-align: center;
+    letter-spacing: 6px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    margin-bottom: 14px;
+  }
+  .login-code-input:focus { border-color: var(--gold); }
+  .login-error {
+    color: #dc3545;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    min-height: 18px;
+  }
+
+  /* ── GREETING SCREEN (shown right after every login) ── */
+  .greeting-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 20%, rgba(214,164,85,0.28), transparent 60%),
+      radial-gradient(ellipse 65% 55% at 50% 90%, rgba(232,132,154,0.30), transparent 65%),
+      linear-gradient(160deg, var(--ink) 0%, var(--plum) 55%, var(--ink-soft) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    overflow: hidden;
+  }
+  .greeting-overlay.show { opacity: 1; pointer-events: auto; }
+  .greeting-emoji-field {
+    position: absolute;
+    inset: 0;
+    font-size: 2.4rem;
+    opacity: 0.10;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    place-items: center;
+    line-height: 1;
+  }
+  .greeting-card {
+    position: relative;
+    text-align: center;
+    animation: greetRise 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes greetRise {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .greeting-emoji-big { font-size: 3.2rem; display: block; margin-bottom: 14px; }
+  .greeting-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    color: #fbe9ee;
+    margin-bottom: 8px;
+  }
+  .greeting-title .gn-name { color: var(--gold-soft); }
+  .greeting-sub {
+    font-size: 0.92rem;
+    color: var(--text-soft);
+    max-width: 280px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .greeting-card { animation: none; }
+  }
+
+  .logout-btn {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--white);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid var(--glass-line);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    cursor: pointer;
+    z-index: 9000;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+</style>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
+</head>
+<body>
+<div class="bg-mesh"></div>
+
+<!-- Login Overlay -->
+<div class="login-overlay" id="login-overlay">
+  <div class="login-card">
+    <h1>💕 Rupam & Rishika</h1>
+    <p class="login-sub">Who's logging in?</p>
+    <div class="login-who-grid">
+      <button class="login-who-btn" id="login-pick-R" onclick="pickLoginWho('R', this)">
+        <span class="lwb-emoji">💙</span>Rupam
+      </button>
+      <button class="login-who-btn" id="login-pick-Ri" onclick="pickLoginWho('Ri', this)">
+        <span class="lwb-emoji">🌸</span>Rishika
+      </button>
+    </div>
+    <input type="password" inputmode="numeric" maxlength="4" class="login-code-input" id="login-code-input" placeholder="• • • •" onkeydown="if(event.key==='Enter') attemptLogin()">
+    <div class="login-error" id="login-error"></div>
+    <button class="btn btn-primary btn-full" onclick="attemptLogin()">💌 Enter</button>
+  </div>
+</div>
+
+<!-- Greeting Overlay (shown briefly right after every login) -->
+<div class="greeting-overlay" id="greeting-overlay">
+  <div class="greeting-emoji-field" id="greeting-emoji-field"></div>
+  <div class="greeting-card">
+    <span class="greeting-emoji-big">🙏🏻</span>
+    <div class="greeting-title" id="greeting-title">Good morning, <span class="gn-name">Friend</span></div>
+    <p class="greeting-sub" id="greeting-sub">So glad you're here. Hope your day is as lovely as you are.</p>
+  </div>
+</div>
+
+<button class="logout-btn" id="logout-btn" style="display:none" onclick="logout()">🚪 Log Out</button>
+
+<div class="header">
+  <h1>💕 Rupam & Rishika</h1>
+  <p id="header-date">Our little world ✨</p>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showPage('chat', this)">
+    <span class="icon">💬</span>Chat
+  </button>
+  <button class="nav-btn" onclick="showPage('messages', this)">
+    <span class="icon">💌</span>Messages
+  </button>
+  <button class="nav-btn" onclick="showPage('reactions', this)">
+    <span class="icon">😘</span>Feelings
+  </button>
+  <button class="nav-btn" onclick="showPage('mood', this)">
+    <span class="icon">🌸</span>Mood
+  </button>
+  <button class="nav-btn" onclick="showPage('quiz', this)">
+    <span class="icon">❓</span>Quiz
+  </button>
+  <button class="nav-btn" onclick="showPage('dates', this)">
+    <span class="icon">📅</span>Dates
+  </button>
+  <button class="nav-btn" onclick="showPage('gallery', this)">
+    <span class="icon">📸</span>Gallery
+  </button>
+  <button class="nav-btn" onclick="showPage('notes', this)">
+    <span class="icon">💬</span>Notes
+  </button>
+  <button class="nav-btn" onclick="showPage('journal', this)">
+    <span class="icon">📖</span>Journal
+  </button>
+  <button class="nav-btn" onclick="showPage('voice', this)">
+    <span class="icon">🎙️</span>Voice
+  </button>
+  <button class="nav-btn" onclick="showPage('cycle', this)">
+    <span class="icon">🌙</span>Cycle
+  </button>
+  <button class="nav-btn" onclick="showPage('expenses', this)">
+    <span class="icon">💰</span>Expenses
+  </button>
+</nav>
+
+<main>
+
+  <!-- ══ CHAT PAGE ══ -->
+  <div class="page active" id="page-chat">
+    <div class="chat-wrap">
+      <div class="chat-thread" id="chat-thread"></div>
+      <div class="chat-typing-row" id="chat-typing-row" style="display:none">
+        <div class="chat-bubble chat-bubble-in chat-typing-bubble">
+          <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+        </div>
+      </div>
+    </div>
+    <div class="chat-composer">
+      <button class="chat-attach-btn" onclick="document.getElementById('chat-photo-input').click()" title="Send a photo">📷</button>
+      <input type="file" id="chat-photo-input" accept="image/*" style="display:none" onchange="handleChatPhoto(event)">
+      <button class="chat-attach-btn" id="chat-voice-btn" onclick="toggleChatVoiceRecording()" title="Send a voice message">🎙️</button>
+      <textarea class="chat-input" id="chat-text-input" placeholder="Message..." rows="1"
+        oninput="autoGrowChatInput(this); handleChatTyping()"
+        onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendChatMessage(); }"></textarea>
+      <button class="chat-send-btn" onclick="sendChatMessage()" title="Send">➤</button>
+    </div>
+  </div>
+
+  <!-- ══ MESSAGES PAGE ══ -->
+  <div class="page" id="page-messages">
+    <div class="card">
+      <div class="card-title">💌 Daily Love Message</div>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWho('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWho('Ri', this)">🌸 Rishika</button>
+      </div>
+      <div class="sender-tag" id="msg-sender-tag">From Rupam to Rishika 💕</div>
+      <textarea class="compose-box" id="love-msg-input" placeholder="Write today's love message... 💕" rows="3"></textarea>
+      <button class="btn btn-primary btn-full" onclick="sendLoveMessage()">💌 Send This Message</button>
+      <div class="message-box" id="msg-display" style="margin-top:14px">Your sent messages will appear here 💕</div>
+      <div class="saved-msg-list" id="love-msg-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌹 Sweet Nothings</div>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWhoSweet('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWhoSweet('Ri', this)">🌸 Rishika</button>
+      </div>
+      <p class="section-sub">Quick little reminders of how much you two mean to each other</p>
+      <textarea class="compose-box" id="sweet-input" placeholder="Write a sweet little something... 🌹" rows="2"></textarea>
+      <button class="btn btn-primary btn-full" onclick="sendSweetNothing()">🌹 Send</button>
+      <div id="sweet-list"></div>
+    </div>
+  </div>
+
+  <!-- ══ REACTIONS PAGE ══ -->
+  <div class="page" id="page-reactions">
+    <div class="card">
+      <div class="card-title">😘 Send a Feeling</div>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWhoReaction('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWhoReaction('Ri', this)">🌸 Rishika</button>
+      </div>
+      <p class="section-sub">Tap what you feel right now!</p>
+      <div class="reaction-grid">
+        <div class="reaction-card reaction-miss" onclick="sendReaction('miss', '🥺', 'Missing you', event)">
+          <span class="r-emoji">🥺</span>
+          <span class="r-label">Missing You</span>
+          <span class="r-count" id="cnt-miss">0</span>
+        </div>
+        <div class="reaction-card reaction-love" onclick="sendReaction('love', '❤️', 'I Love You', event)">
+          <span class="r-emoji">❤️</span>
+          <span class="r-label">I Love You</span>
+          <span class="r-count" id="cnt-love">0</span>
+        </div>
+        <div class="reaction-card reaction-kiss" onclick="sendReaction('kiss', '😘', 'Sending a Kiss', event)">
+          <span class="r-emoji">😘</span>
+          <span class="r-label">Sending Kiss</span>
+          <span class="r-count" id="cnt-kiss">0</span>
+        </div>
+        <div class="reaction-card reaction-naughty" onclick="sendReaction('naughty', '🔥', 'Thinking of You 😏', event)">
+          <span class="r-emoji">🔥</span>
+          <span class="r-label">Thinking of you 😏</span>
+          <span class="r-count" id="cnt-naughty">0</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">💬 Feeling Log</div>
+      <div class="reaction-log" id="reaction-log">
+        <div class="empty-state">
+          <div class="es-icon">🌸</div>
+          <p>No feelings sent yet — tap a button above! 💕</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MOOD PAGE ══ -->
+  <div class="page" id="page-mood">
+    <div class="card">
+      <div class="card-title">🌸 How Are You Feeling?</div>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWhoMood('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWhoMood('Ri', this)">🌸 Rishika</button>
+      </div>
+      <div class="mood-grid">
+        <button class="mood-btn" onclick="selectMood('😍', 'In Love', this)"><span class="mood-emoji">😍</span><span class="mood-label">In Love</span></button>
+        <button class="mood-btn" onclick="selectMood('😊', 'Happy', this)"><span class="mood-emoji">😊</span><span class="mood-label">Happy</span></button>
+        <button class="mood-btn" onclick="selectMood('🥺', 'Missing You', this)"><span class="mood-emoji">🥺</span><span class="mood-label">Missing</span></button>
+        <button class="mood-btn" onclick="selectMood('😴', 'Tired', this)"><span class="mood-emoji">😴</span><span class="mood-label">Tired</span></button>
+        <button class="mood-btn" onclick="selectMood('😢', 'Sad', this)"><span class="mood-emoji">😢</span><span class="mood-label">Sad</span></button>
+        <button class="mood-btn" onclick="selectMood('🥰', 'Loved', this)"><span class="mood-emoji">🥰</span><span class="mood-label">Loved</span></button>
+      </div>
+      <textarea class="mood-note" id="mood-note-input" placeholder="Write a little note to Rishika / Rupam... 💕" rows="3"></textarea>
+      <button class="btn btn-primary btn-full" onclick="saveMood()">💾 Save My Mood</button>
+    </div>
+    <div class="card">
+      <div class="card-title">📖 Mood Journal</div>
+      <div class="mood-history" id="mood-history">
+        <div class="empty-state">
+          <div class="es-icon">🌸</div>
+          <p>No moods logged yet. Share how you feel! 💕</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ QUIZ PAGE ══ -->
+  <div class="page" id="page-quiz">
+    <div class="card" id="quiz-card">
+      <div class="card-title">❓ How Well Do You Know Each Other?</div>
+      <div class="quiz-progress" id="quiz-progress"></div>
+      <div id="quiz-inner">
+        <p style="text-align:center;color:var(--text-soft);padding:20px 0;">
+          <span style="font-size:2rem;">💕</span><br><br>
+          Let's see how well Rupam & Rishika know each other!<br><br>
+        </p>
+        <button class="btn btn-primary btn-full" onclick="startQuiz()">💕 Start Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DATES PAGE ══ -->
+  <div class="page" id="page-dates">
+    <div class="card">
+      <div class="card-title">💍 Anniversary Countdown</div>
+      <label style="font-size:0.8rem;color:var(--text-soft);display:block;margin-bottom:4px;">Our Anniversary / Together Since:</label>
+      <input type="date" class="anniversary-input" id="anni-input" onchange="updateCountdown()">
+      <div class="countdown-grid" id="countdown-grid" style="display:none">
+        <div class="countdown-block"><div class="countdown-num" id="cd-days">0</div><div class="countdown-label">Days</div></div>
+        <div class="countdown-block"><div class="countdown-num" id="cd-hours">0</div><div class="countdown-label">Hours</div></div>
+        <div class="countdown-block"><div class="countdown-num" id="cd-mins">0</div><div class="countdown-label">Mins</div></div>
+        <div class="countdown-block"><div class="countdown-num" id="cd-secs">0</div><div class="countdown-label">Secs</div></div>
+      </div>
+      <p id="cd-msg" style="text-align:center;color:var(--text-soft);font-size:0.85rem;margin-top:8px;"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗓️ Special Dates</div>
+      <p class="section-sub">Keep track of your important moments together</p>
+      <div id="dates-list"></div>
+      <button class="show-add-btn" onclick="toggleAddDate()">
+        <span>＋</span> Add a Special Date
+      </button>
+      <div class="add-date-form" id="add-date-form" style="display:none">
+        <input type="text" id="date-name" placeholder="Event name (e.g. First Date 💕)">
+        <input type="date" id="date-val">
+        <select id="date-icon">
+          <option value="💕">💕 Love</option>
+          <option value="🎂">🎂 Birthday</option>
+          <option value="💍">💍 Anniversary</option>
+          <option value="🌹">🌹 Special</option>
+          <option value="✈️">✈️ Trip</option>
+          <option value="🎉">🎉 Celebration</option>
+        </select>
+        <button class="btn btn-primary" onclick="addDate()">Add Date</button>
+      </div>
+    </div>
+  </div>
+  <!-- ══ GALLERY PAGE ══ -->
+  <div class="page" id="page-gallery">
+    <div class="card">
+      <div class="card-title">📸 Shared Memories</div>
+      <p class="section-sub">Photos you both want to keep close</p>
+      <div class="upload-area" onclick="document.getElementById('gallery-file-input').click()">
+        ＋ Tap to add a photo
+      </div>
+      <input type="file" id="gallery-file-input" accept="image/*" style="display:none" onchange="handleGalleryUpload(event)">
+      <input type="text" id="gallery-caption-input" placeholder="Add a caption (optional)" style="width:100%;margin-top:10px;padding:10px 14px;border:1.5px solid var(--rose-light);border-radius:12px;font-family:'Nunito',sans-serif;font-size:0.85rem;background:var(--cream);color:var(--text);outline:none;">
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══ NOTES PAGE ══ -->
+  <div class="page" id="page-notes">
+    <div class="card">
+      <div class="card-title">💬 Private Notes</div>
+      <p class="section-sub">A little board just for the two of you</p>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWhoNote('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWhoNote('Ri', this)">🌸 Rishika</button>
+      </div>
+      <div class="note-input-row">
+        <textarea class="compose-box" id="note-input" placeholder="Leave a note..." rows="2" style="margin-bottom:0"></textarea>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="addNote()">📝 Post Note</button>
+      <div class="note-list" id="note-list"></div>
+    </div>
+  </div>
+
+  <!-- ══ JOURNAL PAGE ══ -->
+  <div class="page" id="page-journal">
+    <div class="card">
+      <div class="card-title">📖 Love Letters & Journal</div>
+      <p class="section-sub">Longer thoughts, letters, and memories worth keeping</p>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWhoJournal('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWhoJournal('Ri', this)">🌸 Rishika</button>
+      </div>
+      <div class="journal-form">
+        <input type="text" id="journal-title-input" placeholder="Title (e.g. 'To my Rishika')">
+        <textarea id="journal-body-input" placeholder="Write your letter or journal entry here... 💕"></textarea>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="addJournalEntry()">💌 Save Entry</button>
+    </div>
+    <div class="card">
+      <div class="card-title">🌸 Entries</div>
+      <div id="journal-list"></div>
+    </div>
+  </div>
+
+  <!-- ══ VOICE NOTES PAGE ══ -->
+  <div class="page" id="page-voice">
+    <div class="card">
+      <div class="card-title">🎙️ Voice Notes</div>
+      <p class="section-sub">Send a little voice message — your real voice says it best</p>
+      <div class="who-toggle">
+        <button class="who-btn active" onclick="switchWhoVoice('R', this)">💙 Rupam</button>
+        <button class="who-btn" onclick="switchWhoVoice('Ri', this)">🌸 Rishika</button>
+      </div>
+      <div class="voice-record-row">
+        <button class="record-btn" id="record-btn" onclick="toggleRecording()">🎙️</button>
+        <div class="record-status" id="record-status">Tap to record a voice note</div>
+      </div>
+      <div class="voice-list" id="voice-list"></div>
+    </div>
+  </div>
+
+  <!-- ══ CYCLE TRACKER PAGE ══ -->
+  <div class="page" id="page-cycle">
+    <div class="card">
+      <div class="card-title">🌙 Cycle Tracker</div>
+      <p class="section-sub">Shared tracker for Rishika's cycle — visible to both of you</p>
+      <div class="cycle-summary" id="cycle-summary" style="display:none">
+        <div class="cycle-stat">
+          <div class="cs-num" id="cycle-next-date">—</div>
+          <div class="cs-label">Next Expected</div>
+        </div>
+        <div class="cycle-stat">
+          <div class="cs-num" id="cycle-avg-len">—</div>
+          <div class="cs-label">Avg Cycle Length</div>
+        </div>
+      </div>
+      <div class="cycle-form">
+        <label>Period Start Date</label>
+        <input type="date" id="cycle-start-input">
+        <label>Period End Date (optional)</label>
+        <input type="date" id="cycle-end-input">
+        <button class="btn btn-primary btn-full" onclick="addCycleEntry()">🌸 Log Period</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 Previous Records</div>
+      <div id="cycle-list"></div>
+    </div>
+  </div>
+
+  <!-- ══ EXPENSES PAGE ══ -->
+  <div class="page" id="page-expenses">
+    <div class="card">
+      <div class="card-title">💰 Expense Tracker</div>
+      <div class="tab-toggle" id="expense-tab-toggle">
+        <button class="active" onclick="switchExpenseTab('shared', this)">Shared Expenses</button>
+        <button onclick="switchExpenseTab('personal', this)">Personal Logs</button>
+      </div>
+
+      <div id="expense-shared-view">
+        <div class="expense-summary">
+          <div class="expense-stat"><div class="es-num" id="exp-total">₹0</div><div class="es-lbl">Total Spent</div></div>
+          <div class="expense-stat"><div class="es-num" id="exp-rupam-share">₹0</div><div class="es-lbl">Rupam Paid</div></div>
+          <div class="expense-stat"><div class="es-num" id="exp-rishika-share">₹0</div><div class="es-lbl">Rishika Paid</div></div>
+        </div>
+        <div class="expense-form">
+          <input type="text" id="exp-title-input" placeholder="What was it for? (e.g. Dinner date)">
+          <input type="number" id="exp-amount-input" placeholder="Amount (₹)">
+          <select id="exp-paidby-input">
+            <option value="Rupam">💙 Paid by Rupam</option>
+            <option value="Rishika">🌸 Paid by Rishika</option>
+          </select>
+          <button class="btn btn-primary btn-full" onclick="addSharedExpense()">＋ Add Shared Expense</button>
+        </div>
+        <div id="shared-expense-list" style="margin-top:12px"></div>
+      </div>
+
+      <div id="expense-personal-view" style="display:none">
+        <div class="who-toggle">
+          <button class="who-btn active" onclick="switchWhoPersonalExpense('R', this)">💙 Rupam</button>
+          <button class="who-btn" onclick="switchWhoPersonalExpense('Ri', this)">🌸 Rishika</button>
+        </div>
+        <div class="expense-stat" style="margin-bottom:12px"><div class="es-num" id="exp-personal-total">₹0</div><div class="es-lbl">Total This Log</div></div>
+        <div class="expense-form">
+          <input type="text" id="exp-personal-title-input" placeholder="What was it for?">
+          <input type="number" id="exp-personal-amount-input" placeholder="Amount (₹)">
+          <button class="btn btn-primary btn-full" onclick="addPersonalExpense()">＋ Add to My Log</button>
+        </div>
+        <div id="personal-expense-list" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Gallery Lightbox -->
+<div class="gallery-lightbox" id="gallery-lightbox" onclick="closeLightbox(event)">
+  <button class="gl-close" onclick="closeLightbox(event)">✕</button>
+  <div>
+    <img id="lightbox-img" src="" alt="">
+    <div class="gl-cap" id="lightbox-cap"></div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+let currentWho = 'R'; // R = Rupam, Ri = Rishika
+let currentWhoReaction = 'R';
+let currentWhoMood = 'R';
+let currentWhoSweet = 'R';
+let currentWhoNote = 'R';
+let currentWhoJournal = 'R';
+let currentWhoVoice = 'R';
+let currentWhoPersonalExpense = 'R';
+let selectedMood = null;
+let reactionCounts = { miss: 0, love: 0, kiss: 0, naughty: 0 };
+let reactionLog = [];
+let moodHistory = [];
+let specialDates = [];
+let quizState = { q: 0, score: 0, answered: false };
+let addDateVisible = false;
+let customMessages = [];
+let sweetNothings = [];
+let galleryPhotos = [];
+let sharedNotes = [];
+let journalEntries = [];
+let voiceNotes = [];
+let cycleRecords = [];
+let sharedExpenses = [];
+let personalExpenses = { R: [], Ri: [] };
+let mediaRecorder = null;
+let audioChunks = [];
+let isRecording = false;
+let expenseTab = 'shared';
+let chatMessages = [];
+let chatMediaRecorder = null;
+let chatAudioChunks = [];
+let chatIsRecording = false;
+let chatTypingTimeout = null;
+let chatLastSeenTyping = { R: 0, Ri: 0 };
+let chatTypingFireTimer = null;
+let chatLastRenderedCount = 0;
+
+// ── LOAD ──
+// ── FIREBASE CONFIG ── Paste your Firebase config here ──
+const firebaseConfig = {
+  apiKey: "AIzaSyD62vx-6ci3luJqD7y7Fwl3avZmLKqO0RA",
+  authDomain: "loveday69-431d0.firebaseapp.com",
+  databaseURL: "https://loveday69-431d0-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "loveday69-431d0",
+  storageBucket: "loveday69-431d0.firebasestorage.app",
+  messagingSenderId: "773411458452",
+  appId: "1:773411458452:web:c77352bdd209942da51381"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const dbRef = db.ref('rupam-rishika');
+
+// ── PUSH NOTIFICATIONS (Firebase Cloud Messaging) ──
+// These work even when the app/browser is fully closed, on Android + desktop Chrome/Edge/Firefox.
+// (iPhone Safari only supports push for installed/"Add to Home Screen" PWAs, on iOS 16.4+.)
+//
+// ONE-TIME SETUP — do this in your Firebase console before this part will work:
+//   1. Firebase console → Project settings → Cloud Messaging tab → "Web Push certificates"
+//      → click "Generate key pair" → copy the key shown.
+//   2. Paste that key below where it says PASTE_YOUR_VAPID_KEY_HERE.
+//   3. That's it — token saving below will start working once both of you open the app and allow notifications.
+// To actually SEND a push when something is added (so it works while the app is fully closed), you need
+// one small server action — a Cloud Function that watches the database and calls messaging().send(). I can build
+// that Cloud Function for you separately if you'd like; it can't run from inside this single HTML file alone.
+const VAPID_KEY = "PASTE_YOUR_VAPID_KEY_HERE";
+let messaging = null;
+try { messaging = firebase.messaging.isSupported() ? firebase.messaging() : null; } catch (e) { messaging = null; }
+
+function setupPushNotifications(who) {
+  if (!messaging || !('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('firebase-messaging-sw.js').then(registration => {
+    messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: registration })
+      .then(token => {
+        if (!token) return;
+        // save this device's push token under the logged-in person, so a future Cloud Function
+        // knows which device to notify when the OTHER person sends something
+        dbRef.child('push-tokens/' + who).child(token).set(true);
+      })
+      .catch(err => console.error('FCM token error (check VAPID_KEY is set):', err));
+  }).catch(err => console.error('Service worker registration failed:', err));
+
+  // while the app is open in the foreground, show an in-app banner for any push that arrives
+  messaging.onMessage(payload => {
+    const n = payload.notification || {};
+    fireNotification(n.title || 'Rupam & Rishika 💕', n.body || '', '💕');
+  });
+}
+
+function save(k, v) {
+  try { dbRef.child(k).set(v); } catch(e) { console.error('Save error:', e); }
+}
+// Adds one item to a list node without touching other items (prevents two-device overwrite races)
+function pushItem(k, v) {
+  try { dbRef.child(k).push(v); } catch(e) { console.error('Push error:', e); showToast('❌ Could not save — check connection'); }
+}
+// Removes exactly one item by its Firebase key (safe even if the list changed elsewhere)
+function removeItem(k, firebaseKey) {
+  try { dbRef.child(k).child(firebaseKey).remove(); } catch(e) { console.error('Remove error:', e); }
+}
+// Safely increments a counter using a transaction so two simultaneous taps don't clobber each other
+function incrementCounter(k, field) {
+  try {
+    dbRef.child(k).transaction(curr => {
+      curr = curr || { miss: 0, love: 0, kiss: 0, naughty: 0 };
+      curr[field] = (curr[field] || 0) + 1;
+      return curr;
+    });
+  } catch(e) { console.error('Counter error:', e); }
+}
+
+// ── NOTIFICATIONS (in-app, works while this tab/app is open — even backgrounded) ──
+let notifReady = false;
+function requestNotifPermission() {
+  if (!('Notification' in window)) return;
+  if (Notification.permission === 'granted') { notifReady = true; return; }
+  if (Notification.permission !== 'denied') {
+    Notification.requestPermission().then(p => { notifReady = (p === 'granted'); });
+  }
+}
+function fireNotification(title, body, emoji) {
+  if (!notifReady || !('Notification' in window)) return;
+  try {
+    const n = new Notification(title, {
+      body,
+      icon: 'icon.png',
+      badge: 'icon.png',
+      tag: 'rr-' + Date.now(),
+      silent: false
+    });
+    n.onclick = () => { window.focus(); n.close(); };
+  } catch (e) { console.error('Notification error:', e); }
+}
+// Tracks the newest timestamp we've already notified for, per list, so reload doesn't re-fire old ones
+let notifSeen = { rl: 0, cm: 0, sw: 0, sn: 0, chat: 0 };
+function notifyIfNew(listKey, items, getTo, buildMsg) {
+  if (!items.length) return;
+  const newest = items.reduce((max, it) => Math.max(max, new Date(it.time).getTime() || 0), 0);
+  if (notifSeen[listKey] === 0) { notifSeen[listKey] = newest; return; } // first load — don't fire for history
+  if (newest > notifSeen[listKey]) {
+    const fresh = items.filter(it => new Date(it.time).getTime() > notifSeen[listKey]);
+    notifSeen[listKey] = newest;
+    fresh.forEach(it => {
+      const to = getTo(it);
+      const toCode = to === 'Rupam' ? 'R' : to === 'Rishika' ? 'Ri' : to;
+      // only pop the notification for the person it's actually meant for
+      if (loggedInAs && toCode && toCode !== loggedInAs) return;
+      const { title, body, emoji } = buildMsg(it);
+      fireNotification(title, body, emoji);
+    });
+  }
+}
+
+function load() {
+  showToast('🔄 Connecting to sync...');
+  dbRef.on('value', snapshot => {
+    const data = snapshot.val() || {};
+    reactionCounts = data.rc || { miss: 0, love: 0, kiss: 0, naughty: 0 };
+    reactionLog = objToKeyedArray(data.rl);
+    moodHistory = objToKeyedArray(data.mh);
+    specialDates = objToKeyedArray(data.sd);
+    customMessages = objToKeyedArray(data.cm);
+    sweetNothings = objToKeyedArray(data.sw);
+    galleryPhotos = objToKeyedArray(data.gp);
+    sharedNotes = objToKeyedArray(data.sn);
+    journalEntries = objToKeyedArray(data.je);
+    voiceNotes = objToKeyedArray(data.vn);
+    cycleRecords = objToKeyedArray(data.cyc);
+    sharedExpenses = objToKeyedArray(data.se);
+    const pe = data.pe || {};
+    personalExpenses = { R: objToKeyedArray(pe.R), Ri: objToKeyedArray(pe.Ri) };
+    const ann = data.anni || '';
+    if (ann) { document.getElementById('anni-input').value = ann; updateCountdown(); }
+    updateReactionCounts();
+    renderReactionLog();
+    renderMoodHistory();
+    renderDates();
+    renderCustomMessages();
+    renderSweetNothings();
+    renderGallery();
+    renderNotes();
+    renderJournal();
+    renderVoiceNotes();
+    renderCycle();
+    renderSharedExpenses();
+    renderPersonalExpenses();
+    startHeaderClock();
+    showToast('💕 Synced with Rupam & Rishika!');
+
+    // fire a notification if the other person just sent something new and addressed to you
+    notifyIfNew('rl', reactionLog, r => r.to, r => ({
+      title: `${r.who} sent you a feeling`, body: `${r.emoji} ${r.label}`
+    }));
+    notifyIfNew('cm', customMessages, m => m.to, m => ({
+      title: `💌 ${m.who} sent you a message`, body: m.text
+    }));
+    notifyIfNew('sw', sweetNothings, s => (s.who === 'Rupam' ? 'Rishika' : 'Rupam'), s => ({
+      title: `🌹 ${s.who} sent something sweet`, body: s.text
+    }));
+    notifyIfNew('sn', sharedNotes, n => (n.who === 'R' ? 'Rishika' : 'Rupam'), n => ({
+      title: `💬 ${n.whoName} left you a note`, body: n.text
+    }));
+  }, err => {
+    showToast('❌ Sync error - check Firebase setup');
+    console.error(err);
+  });
+}
+
+// ── CHAT (separate, lightweight realtime listeners so typing/messages don't reload the whole app) ──
+const chatRef = dbRef.child('chat');
+const chatTypingRef = dbRef.child('chat-typing');
+
+function loadChat() {
+  chatRef.on('value', snapshot => {
+    const data = snapshot.val() || {};
+    chatMessages = objToKeyedArray(data).sort((a, b) => new Date(a.time) - new Date(b.time));
+    renderChat();
+    notifyIfNew('chat', chatMessages, m => m.to, m => ({
+      title: m.type === 'photo' ? `📷 ${m.who} sent a photo` : m.type === 'voice' ? `🎙️ ${m.who} sent a voice message` : `💬 ${m.who}`,
+      body: m.type === 'text' ? m.text : (m.type === 'photo' ? 'Photo' : 'Voice message')
+    }));
+  }, err => console.error('Chat sync error:', err));
+
+  chatTypingRef.on('value', snapshot => {
+    const data = snapshot.val() || {};
+    const otherCode = loggedInAs === 'R' ? 'Ri' : 'R';
+    const otherTypingAt = data[otherCode] || 0;
+    const row = document.getElementById('chat-typing-row');
+    if (!row) return;
+    const isTyping = otherTypingAt && (Date.now() - otherTypingAt < 4000);
+    row.style.display = isTyping ? 'flex' : 'none';
+    if (isTyping) scrollChatToBottom();
+  }, err => console.error('Typing sync error:', err));
+}
+
+function scrollChatToBottom(smooth) {
+  const el = document.getElementById('chat-thread');
+  if (!el) return;
+  const wrap = el.closest('.chat-wrap');
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+  });
+}
+
+function autoGrowChatInput(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 110) + 'px';
+}
+
+function handleChatTyping() {
+  if (!loggedInAs) return;
+  chatTypingRef.child(loggedInAs).set(Date.now());
+  clearTimeout(chatTypingTimeout);
+  chatTypingTimeout = setTimeout(() => {
+    chatTypingRef.child(loggedInAs).set(0);
+  }, 3000);
+}
+
+function sendChatMessage() {
+  if (!loggedInAs) { showToast('🔒 Please log in first'); return; }
+  const input = document.getElementById('chat-text-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const who = loggedInFullName();
+  const to = loggedInAs === 'R' ? 'Rishika' : 'Rupam';
+  chatRef.push({ type: 'text', text, who, whoCode: loggedInAs, to, time: new Date().toISOString() });
+  input.value = '';
+  input.style.height = 'auto';
+  clearTimeout(chatTypingTimeout);
+  chatTypingRef.child(loggedInAs).set(0);
+}
+
+function handleChatPhoto(ev) {
+  if (!loggedInAs) { showToast('🔒 Please log in first'); ev.target.value = ''; return; }
+  const file = ev.target.files[0];
+  if (!file) return;
+  if (file.size > 1500000) {
+    showToast('⚠️ Photo too large — please use one under ~1.5MB');
+    ev.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const who = loggedInFullName();
+    const to = loggedInAs === 'R' ? 'Rishika' : 'Rupam';
+    chatRef.push({ type: 'photo', data: e.target.result, who, whoCode: loggedInAs, to, time: new Date().toISOString() });
+    ev.target.value = '';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function toggleChatVoiceRecording() {
+  if (!loggedInAs) { showToast('🔒 Please log in first'); return; }
+  const btn = document.getElementById('chat-voice-btn');
+  if (!chatIsRecording) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      chatAudioChunks = [];
+      chatMediaRecorder = new MediaRecorder(stream);
+      chatMediaRecorder.ondataavailable = e => chatAudioChunks.push(e.data);
+      chatMediaRecorder.onstop = () => {
+        const blob = new Blob(chatAudioChunks, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.onload = () => {
+          const who = loggedInFullName();
+          const to = loggedInAs === 'R' ? 'Rishika' : 'Rupam';
+          chatRef.push({ type: 'voice', data: reader.result, who, whoCode: loggedInAs, to, time: new Date().toISOString() });
+        };
+        reader.readAsDataURL(blob);
+        stream.getTracks().forEach(t => t.stop());
+      };
+      chatMediaRecorder.start();
+      chatIsRecording = true;
+      btn.classList.add('recording');
+      btn.textContent = '⏹️';
+    } catch (e) {
+      showToast('⚠️ Microphone access denied or unavailable');
+      console.error(e);
+    }
+  } else {
+    chatMediaRecorder.stop();
+    chatIsRecording = false;
+    btn.classList.remove('recording');
+    btn.textContent = '🎙️';
+  }
+}
+
+function deleteChatMessage(key) {
+  const m = chatMessages.find(x => x._key === key);
+  if (loggedInAs && m && m.whoCode !== loggedInAs) { showToast("🔒 You can only delete your own messages"); return; }
+  chatRef.child(key).remove();
+}
+
+function markChatSeen() {
+  if (!loggedInAs) return;
+  const myCode = loggedInAs;
+  const unseenFromOther = chatMessages.filter(m => m.whoCode !== myCode && !m.seen);
+  unseenFromOther.forEach(m => chatRef.child(m._key).child('seen').set(true));
+}
+
+function openChatLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = '';
+  document.getElementById('gallery-lightbox').classList.add('show');
+}
+
+function renderChat() {
+  const el = document.getElementById('chat-thread');
+  if (!el) return;
+  if (!chatMessages.length) {
+    el.innerHTML = '<div class="chat-empty"><span class="es-icon">💬</span>No messages yet.<br>Say hi! 👋</div>';
+    return;
+  }
+  let html = '';
+  let lastDay = '';
+  chatMessages.forEach(m => {
+    const d = new Date(m.time);
+    const dayLabel = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    if (dayLabel !== lastDay) {
+      html += `<div class="chat-day-divider"><span>${dayLabel}</span></div>`;
+      lastDay = dayLabel;
+    }
+    const isOut = loggedInAs && m.whoCode === loggedInAs;
+    const timeStr = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
+    let body = '';
+    if (m.type === 'text') {
+      body = `<div class="chat-bubble-text">${escapeHtml(m.text)}</div>`;
+    } else if (m.type === 'photo') {
+      body = `<img class="chat-bubble-img" src="${m.data}" alt="photo" onclick="openChatLightbox('${m.data.replace(/'/g, "\\'")}')">`;
+    } else if (m.type === 'voice') {
+      body = `<div class="chat-bubble-voice">🎙️<audio controls src="${m.data}"></audio></div>`;
+    }
+    const tick = isOut ? `<span class="chat-tick ${m.seen ? 'seen' : ''}">${m.seen ? '✓✓' : '✓'}</span>` : '';
+    const delBtn = isOut ? `<button class="chat-del-btn" onclick="deleteChatMessage('${m._key}')">✕</button>` : '';
+    html += `
+      <div class="chat-row ${isOut ? 'out' : 'in'}">
+        <div class="chat-bubble ${isOut ? 'chat-bubble-out' : 'chat-bubble-in'}">
+          ${body}
+          <div class="chat-bubble-meta">${timeStr}${tick}${delBtn}</div>
+        </div>
+      </div>`;
+  });
+  el.innerHTML = html;
+  if (chatMessages.length !== chatLastRenderedCount) {
+    chatLastRenderedCount = chatMessages.length;
+    scrollChatToBottom(true);
+  }
+  markChatSeen();
+}
+
+// ── HEADER ──
+function updateHeaderDate() {
+  const d = new Date();
+  const dateOpts = { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata' };
+  const timeOpts = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' };
+  const dateStr = d.toLocaleDateString('en-IN', dateOpts);
+  const timeStr = d.toLocaleTimeString('en-IN', timeOpts);
+  document.getElementById('header-date').textContent = `💕 ${dateStr} · ${timeStr} IST`;
+}
+let headerClockTimer;
+function startHeaderClock() {
+  updateHeaderDate();
+  clearInterval(headerClockTimer);
+  headerClockTimer = setInterval(updateHeaderDate, 1000);
+}
+
+// ── NAVIGATION ──
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+  if (id === 'chat') {
+    markChatSeen();
+    scrollChatToBottom(false);
+  }
+}
+
+// ── WHO TOGGLES ──
+// Once logged in, you can only ever compose/edit as yourself — switching to the other
+// person's side for typing is blocked (you can still read everything either of you wrote).
+function switchWho(who, btn) {
+  if (loggedInAs && who !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  currentWho = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const tag = document.getElementById('msg-sender-tag');
+  if (who === 'R') tag.textContent = 'From Rupam to Rishika 💕';
+  else tag.textContent = 'From Rishika to Rupam 💙';
+}
+function switchWhoSweet(who, btn) {
+  if (loggedInAs && who !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  currentWhoSweet = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchWhoReaction(who, btn) {
+  if (loggedInAs && who !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  currentWhoReaction = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchWhoMood(who, btn) {
+  if (loggedInAs && who !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  currentWhoMood = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── MESSAGES (typed by you, no auto text) ──
+function sendLoveMessage() {
+  if (loggedInAs && currentWho !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  const text = document.getElementById('love-msg-input').value.trim();
+  if (!text) { showToast('Write a message first! 💕'); return; }
+  const who = currentWho === 'R' ? 'Rupam' : 'Rishika';
+  const to = currentWho === 'R' ? 'Rishika' : 'Rupam';
+  pushItem('cm', { text, who, to, time: new Date().toISOString() });
+  document.getElementById('love-msg-input').value = '';
+  showToast(`💌 Sent to ${to}!`);
+}
+function deleteLoveMessage(key) {
+  const m = customMessages.find(x => x._key === key);
+  if (loggedInAs && m && m.who !== loggedInFullName()) { showToast("🔒 You can only delete your own messages"); return; }
+  removeItem('cm', key);
+}
+function renderCustomMessages() {
+  const listEl = document.getElementById('love-msg-list');
+  const displayEl = document.getElementById('msg-display');
+  if (!listEl) return;
+  if (!customMessages.length) {
+    listEl.innerHTML = '';
+    if (displayEl) displayEl.textContent = 'Your sent messages will appear here 💕';
+    return;
+  }
+  // newest first
+  const ordered = [...customMessages].sort((a, b) => new Date(b.time) - new Date(a.time));
+  if (displayEl) displayEl.textContent = ordered[0].text;
+  listEl.innerHTML = ordered.map(m => {
+    const ts = formatDateTime(m.time);
+    return `<div class="saved-msg-item">
+      <div class="smi-text">${escapeHtml(m.text)}<div class="smi-meta">${m.who} → ${m.to || ''}, ${ts}</div></div>
+      <button class="smi-del" onclick="deleteLoveMessage('${m._key}')">✕</button>
+    </div>`;
+  }).join('');
+}
+
+// ── SWEET NOTHINGS (typed by you, no auto text) ──
+function sendSweetNothing() {
+  if (loggedInAs && currentWhoSweet !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  const text = document.getElementById('sweet-input').value.trim();
+  if (!text) { showToast('Write something sweet first! 🌹'); return; }
+  const who = currentWhoSweet === 'R' ? 'Rupam' : 'Rishika';
+  pushItem('sw', { text, who, time: new Date().toISOString() });
+  document.getElementById('sweet-input').value = '';
+  showToast('🌹 Sent!');
+}
+function deleteSweetNothing(key) {
+  const s = sweetNothings.find(x => x._key === key);
+  if (loggedInAs && s && s.who !== loggedInFullName()) { showToast("🔒 You can only delete your own"); return; }
+  removeItem('sw', key);
+}
+function renderSweetNothings() {
+  const el = document.getElementById('sweet-list');
+  if (!el) return;
+  if (!sweetNothings.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🌹</div><p>No sweet nothings yet. Send the first one!</p></div>';
+    return;
+  }
+  const ordered = [...sweetNothings].sort((a, b) => new Date(b.time) - new Date(a.time));
+  el.innerHTML = ordered.map(s => {
+    const ts = formatDateTime(s.time);
+    return `<div class="saved-msg-item">
+      <div class="smi-text">${(s.who === 'Rupam' ? '💙' : '🌸')} ${escapeHtml(s.text)}<div class="smi-meta">${s.who}, ${ts}</div></div>
+      <button class="smi-del" onclick="deleteSweetNothing('${s._key}')">✕</button>
+    </div>`;
+  }).join('');
+}
+
+// ── REACTIONS ──
+function sendReaction(type, emoji, label, ev) {
+  if (loggedInAs && currentWhoReaction !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  const who = currentWhoReaction === 'R' ? 'Rupam' : 'Rishika';
+  const to  = currentWhoReaction === 'R' ? 'Rishika' : 'Rupam';
+  incrementCounter('rc', type);
+  pushItem('rl', { type, emoji, label, who, to, time: new Date().toISOString() });
+  showToast(`${emoji} ${who} sent "${label}" to ${to}!`);
+  if (ev) floatHeart(emoji, ev);
+  // Reaction-specific message
+  const msgs = {
+    miss: `${to}, ${who} is missing you so much right now! 🥺`,
+    love: `${to}, ${who} loves you with everything! ❤️`,
+    kiss: `${to}, ${who} is sending you a warm kiss! 😘`,
+    naughty: `${to}, ${who} is thinking of you... 😏🔥`,
+  };
+  setTimeout(() => showToast(msgs[type]), 1800);
+}
+function updateReactionCounts() {
+  ['miss','love','kiss','naughty'].forEach(t => {
+    document.getElementById('cnt-'+t).textContent = reactionCounts[t] || 0;
+  });
+}
+function renderReactionLog() {
+  const el = document.getElementById('reaction-log');
+  if (!reactionLog.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🌸</div><p>No feelings sent yet!</p></div>';
+    return;
+  }
+  el.innerHTML = reactionLog.slice(0, 20).map(r => {
+    const ts = formatDateTime(r.time);
+    return `<div class="reaction-log-item">
+      <span class="rl-emoji">${r.emoji}</span>
+      <div class="rl-info">
+        <div class="rl-who">${r.who} → ${r.to}</div>
+        <div>${r.label}</div>
+        <div class="rl-time">${ts}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── MOOD ──
+function selectMood(emoji, label, el) {
+  selectedMood = { emoji, label };
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function saveMood() {
+  if (loggedInAs && currentWhoMood !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  if (!selectedMood) { showToast('Please pick a mood first! 🌸'); return; }
+  const who = currentWhoMood === 'R' ? 'Rupam' : 'Rishika';
+  const note = document.getElementById('mood-note-input').value.trim();
+  pushItem('mh', { ...selectedMood, who, note, time: new Date().toISOString() });
+  showToast(`${selectedMood.emoji} ${who}'s mood saved! 💕`);
+  document.getElementById('mood-note-input').value = '';
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  selectedMood = null;
+}
+function renderMoodHistory() {
+  const el = document.getElementById('mood-history');
+  if (!moodHistory.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🌸</div><p>No moods yet!</p></div>';
+    return;
+  }
+  el.innerHTML = moodHistory.slice(0, 15).map(m => {
+    const ts = formatDateTime(m.time);
+    return `<div class="mood-entry">
+      <span class="mood-entry-emoji">${m.emoji}</span>
+      <div class="mood-entry-info">
+        <div class="mood-entry-who">${m.who} — ${m.label}</div>
+        ${m.note ? `<div class="mood-entry-note">"${m.note}"</div>` : ''}
+      </div>
+      <div class="mood-entry-time">${ts}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── QUIZ ──
+const quizQuestions = [
+  { q: "According to Rupam, what is Rishika's best quality?", opts: ["Her laugh 😂", "Her kindness 🌸", "Her eyes ✨", "Her strength 💪"], a: 1 },
+  { q: "What does Rishika love most about Rupam?", opts: ["His smile 😊", "How he listens 👂", "His hugs 🤗", "His voice 🎵"], a: 2 },
+  { q: "If Rupam & Rishika could go anywhere together, where would it be?", opts: ["Paris 🗼", "Maldives 🌊", "Mountains ⛰️", "Hometown 🏡"], a: 1 },
+  { q: "Which word best describes Rupam & Rishika's relationship?", opts: ["Passionate 🔥", "Gentle 🌸", "Adventurous 🏕️", "Soulmates 💞"], a: 3 },
+  { q: "What is Rishika's favourite way to spend time with Rupam?", opts: ["Watching movies 🎬", "Long calls 📞", "Going for walks 🚶", "Cooking together 🍳"], a: 1 },
+  { q: "How does Rupam usually show love to Rishika?", opts: ["Sweet messages 💌", "Surprise gifts 🎁", "Quality time ⏰", "Acts of service 🛠️"], a: 0 },
+  { q: "What's Rupam & Rishika's most used emoji to each other?", opts: ["❤️", "😘", "💕", "🥺"], a: 2 },
+  { q: "If Rishika could give Rupam one superpower, what would it be?", opts: ["Teleportation 🚀", "Mind-reading 🧠", "Time-stopping ⏸️", "Super strength 💪"], a: 0 },
+];
+function startQuiz() {
+  quizState = { q: 0, score: 0, answered: false };
+  renderQuiz();
+}
+function renderQuiz() {
+  const qs = quizQuestions;
+  const si = quizState;
+  const prog = Array.from({ length: qs.length }, (_, i) =>
+    `<div class="quiz-dot ${i < si.q ? 'done' : i === si.q ? 'current' : ''}"></div>`
+  ).join('');
+  document.getElementById('quiz-progress').innerHTML = prog;
+  if (si.q >= qs.length) {
+    const pct = Math.round((si.score / qs.length) * 100);
+    document.getElementById('quiz-inner').innerHTML = `
+      <div style="text-align:center;padding:10px 0">
+        <p style="font-size:1rem;color:var(--text-soft)">Quiz Complete! 💕</p>
+        <div class="quiz-score-display">${si.score}/${qs.length}</div>
+        <p style="color:var(--text-soft);font-size:0.85rem;margin-bottom:14px">
+          ${pct >= 80 ? "Rupam & Rishika are totally in sync! 💞" :
+            pct >= 50 ? "You know each other pretty well! Keep talking 💕" :
+            "More date nights needed! 🌹 Keep learning each other!"}
+        </p>
+        <button class="btn btn-primary btn-full" onclick="startQuiz()">🔄 Play Again</button>
+      </div>`;
+    return;
+  }
+  const q = qs[si.q];
+  document.getElementById('quiz-inner').innerHTML = `
+    <p class="quiz-question">Q${si.q + 1}. ${q.q}</p>
+    <div class="quiz-options">
+      ${q.opts.map((o, i) => `<button class="quiz-opt" onclick="answerQuiz(${i})">${o}</button>`).join('')}
+    </div>`;
+}
+function answerQuiz(i) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = quizQuestions[quizState.q];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((btn, idx) => {
+    if (idx === q.a) btn.classList.add('correct');
+    else if (idx === i && i !== q.a) btn.classList.add('wrong');
+    btn.onclick = null;
+  });
+  if (i === q.a) { quizState.score++; showToast('✅ Correct! 💕'); }
+  else showToast('❌ Not quite! The answer is highlighted 🌸');
+  setTimeout(() => {
+    quizState.q++;
+    quizState.answered = false;
+    renderQuiz();
+  }, 1600);
+}
+
+// ── COUNTDOWN ──
+let cdTimer;
+function updateCountdown() {
+  const val = document.getElementById('anni-input').value;
+  if (!val) return;
+  dbRef.child('anni').set(val);
+  clearInterval(cdTimer);
+  document.getElementById('countdown-grid').style.display = 'grid';
+  function tick() {
+    const start = new Date(val);
+    const now = new Date();
+    const diff = now - start;
+    if (diff < 0) {
+      const absDiff = Math.abs(diff);
+      const d = Math.floor(absDiff/86400000);
+      document.getElementById('cd-msg').textContent = `💕 ${d} days until your next anniversary!`;
+      document.getElementById('cd-days').textContent = d;
+      document.getElementById('cd-hours').textContent = Math.floor((absDiff%86400000)/3600000);
+      document.getElementById('cd-mins').textContent = Math.floor((absDiff%3600000)/60000);
+      document.getElementById('cd-secs').textContent = Math.floor((absDiff%60000)/1000);
+    } else {
+      const secs = Math.floor(diff/1000);
+      const mins = Math.floor(secs/60);
+      const hours = Math.floor(mins/60);
+      const days = Math.floor(hours/24);
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = hours % 24;
+      document.getElementById('cd-mins').textContent = mins % 60;
+      document.getElementById('cd-secs').textContent = secs % 60;
+      document.getElementById('cd-msg').textContent = `💕 Rupam & Rishika have been together for ${days} days! 🌹`;
+    }
+  }
+  tick();
+  cdTimer = setInterval(tick, 1000);
+}
+
+// ── SPECIAL DATES ──
+function toggleAddDate() {
+  addDateVisible = !addDateVisible;
+  document.getElementById('add-date-form').style.display = addDateVisible ? 'flex' : 'none';
+}
+function addDate() {
+  const name = document.getElementById('date-name').value.trim();
+  const val = document.getElementById('date-val').value;
+  const icon = document.getElementById('date-icon').value;
+  if (!name || !val) { showToast('Please fill in both fields! 🌸'); return; }
+  pushItem('sd', { name, val, icon });
+  document.getElementById('date-name').value = '';
+  document.getElementById('date-val').value = '';
+  toggleAddDate();
+  showToast(`${icon} "${name}" added! 💕`);
+}
+function renderDates() {
+  const el = document.getElementById('dates-list');
+  if (!specialDates.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">📅</div><p>No special dates added yet!</p></div>';
+    return;
+  }
+  const now = new Date(); now.setHours(0,0,0,0);
+  el.innerHTML = specialDates.map((d) => {
+    const dt = new Date(d.val); dt.setHours(0,0,0,0);
+    const diff = Math.round((dt - now) / 86400000);
+    let dayStr = diff === 0 ? '🎉 Today!' : diff > 0 ? `in ${diff} days` : `${Math.abs(diff)} days ago`;
+    return `<div class="date-item">
+      <span class="di-icon">${d.icon}</span>
+      <div class="di-info">
+        <div class="di-name">${d.name}</div>
+        <div class="di-date">${new Date(d.val).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })}</div>
+      </div>
+      <div>
+        <div class="di-days">${dayStr}</div>
+        <div style="text-align:right;margin-top:4px">
+          <button onclick="removeDate('${d._key}')" style="background:none;border:none;cursor:pointer;font-size:0.75rem;color:var(--text-soft)">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function removeDate(key) {
+  removeItem('sd', key);
+}
+
+// ── GALLERY ──
+function handleGalleryUpload(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  if (file.size > 1500000) {
+    showToast('⚠️ Photo too large — please use one under ~1.5MB');
+    ev.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const caption = document.getElementById('gallery-caption-input').value.trim();
+    pushItem('gp', { data: e.target.result, caption, time: new Date().toISOString() });
+    document.getElementById('gallery-caption-input').value = '';
+    ev.target.value = '';
+    showToast('📸 Memory added!');
+  };
+  reader.readAsDataURL(file);
+}
+function deleteGalleryPhoto(key) {
+  removeItem('gp', key);
+}
+function renderGallery() {
+  const el = document.getElementById('gallery-grid');
+  if (!el) return;
+  if (!galleryPhotos.length) {
+    el.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">📸</div><p>No photos yet. Add your first memory!</p></div>';
+    return;
+  }
+  const ordered = [...galleryPhotos].sort((a, b) => new Date(b.time) - new Date(a.time));
+  el.innerHTML = ordered.map((p) => `
+    <div class="gallery-item">
+      <img src="${p.data}" onclick="openLightbox('${p._key}')" alt="memory">
+      <button class="gi-del" onclick="deleteGalleryPhoto('${p._key}')">✕</button>
+      <div class="gi-cap">${p.caption ? escapeHtml(p.caption) + '<br>' : ''}<span style="opacity:0.8;font-size:0.6rem">${formatDateTime(p.time)}</span></div>
+    </div>`).join('');
+}
+function openLightbox(key) {
+  const p = galleryPhotos.find(g => g._key === key);
+  if (!p) return;
+  document.getElementById('lightbox-img').src = p.data;
+  document.getElementById('lightbox-cap').textContent = p.caption || '';
+  document.getElementById('gallery-lightbox').classList.add('show');
+}
+function closeLightbox(ev) {
+  document.getElementById('gallery-lightbox').classList.remove('show');
+}
+
+// ── PRIVATE NOTES ──
+function switchWhoNote(who, btn) {
+  if (loggedInAs && who !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  currentWhoNote = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function addNote() {
+  if (loggedInAs && currentWhoNote !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  const text = document.getElementById('note-input').value.trim();
+  if (!text) { showToast('Write a note first! 🌸'); return; }
+  const who = currentWhoNote === 'R' ? 'Rupam' : 'Rishika';
+  pushItem('sn', { text, who: currentWhoNote, whoName: who, time: new Date().toISOString() });
+  document.getElementById('note-input').value = '';
+}
+function deleteNote(key) {
+  const n = sharedNotes.find(x => x._key === key);
+  if (loggedInAs && n && n.who !== loggedInAs) { showToast("🔒 You can only delete your own notes"); return; }
+  removeItem('sn', key);
+}
+function renderNotes() {
+  const el = document.getElementById('note-list');
+  if (!el) return;
+  if (!sharedNotes.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">💬</div><p>No notes yet. Leave one for them!</p></div>';
+    return;
+  }
+  // show oldest first, chat-style, sorted by actual timestamp
+  const ordered = [...sharedNotes].sort((a, b) => new Date(a.time) - new Date(b.time));
+  el.innerHTML = ordered.map((n) => {
+    const ts = formatDateTime(n.time);
+    return `<div class="note-bubble from-${n.who}">
+      <button class="nb-del" onclick="deleteNote('${n._key}')">✕</button>
+      <div class="nb-who">${n.whoName}</div>
+      ${escapeHtml(n.text)}
+      <div class="nb-time">${ts}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── JOURNAL ──
+function switchWhoJournal(who, btn) {
+  if (loggedInAs && who !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  currentWhoJournal = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function addJournalEntry() {
+  if (loggedInAs && currentWhoJournal !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  const title = document.getElementById('journal-title-input').value.trim();
+  const body = document.getElementById('journal-body-input').value.trim();
+  if (!title || !body) { showToast('Please add a title and your entry! 🌸'); return; }
+  const who = currentWhoJournal === 'R' ? 'Rupam' : 'Rishika';
+  pushItem('je', { title, body, who, time: new Date().toISOString() });
+  document.getElementById('journal-title-input').value = '';
+  document.getElementById('journal-body-input').value = '';
+  showToast('💌 Entry saved!');
+}
+function deleteJournalEntry(key) {
+  const j = journalEntries.find(x => x._key === key);
+  if (loggedInAs && j && j.who !== loggedInFullName()) { showToast("🔒 You can only delete your own entries"); return; }
+  removeItem('je', key);
+}
+function renderJournal() {
+  const el = document.getElementById('journal-list');
+  if (!el) return;
+  if (!journalEntries.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">📖</div><p>No entries yet. Write your first letter!</p></div>';
+    return;
+  }
+  const ordered = [...journalEntries].sort((a, b) => new Date(b.time) - new Date(a.time));
+  el.innerHTML = ordered.map((j) => {
+    const ts = formatDateTime(j.time);
+    return `<div class="journal-entry">
+      <div class="je-title">${escapeHtml(j.title)}</div>
+      <div class="je-meta">— ${j.who}, ${ts}</div>
+      <div class="je-body">${escapeHtml(j.body)}</div>
+      <button class="je-del" onclick="deleteJournalEntry('${j._key}')">🗑️ Delete</button>
+    </div>`;
+  }).join('');
+}
+
+// ── VOICE NOTES ──
+function switchWhoVoice(who, btn) {
+  if (loggedInAs && who !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  currentWhoVoice = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+async function toggleRecording() {
+  if (loggedInAs && currentWhoVoice !== loggedInAs) { showToast("🔒 You can only post on your own side"); return; }
+  const btn = document.getElementById('record-btn');
+  const status = document.getElementById('record-status');
+  if (!isRecording) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.onload = () => {
+          const who = currentWhoVoice === 'R' ? 'Rupam' : 'Rishika';
+          pushItem('vn', { data: reader.result, who, time: new Date().toISOString() });
+          showToast('🎙️ Voice note saved!');
+        };
+        reader.readAsDataURL(blob);
+        stream.getTracks().forEach(t => t.stop());
+      };
+      mediaRecorder.start();
+      isRecording = true;
+      btn.classList.add('recording');
+      btn.textContent = '⏹️';
+      status.textContent = 'Recording... tap to stop';
+    } catch (e) {
+      showToast('⚠️ Microphone access denied or unavailable');
+      console.error(e);
+    }
+  } else {
+    mediaRecorder.stop();
+    isRecording = false;
+    btn.classList.remove('recording');
+    btn.textContent = '🎙️';
+    status.textContent = 'Tap to record a voice note';
+  }
+}
+function deleteVoiceNote(key) {
+  const v = voiceNotes.find(x => x._key === key);
+  if (loggedInAs && v && v.who !== loggedInFullName()) { showToast("🔒 You can only delete your own voice notes"); return; }
+  removeItem('vn', key);
+}
+function renderVoiceNotes() {
+  const el = document.getElementById('voice-list');
+  if (!el) return;
+  if (!voiceNotes.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🎙️</div><p>No voice notes yet. Record one above!</p></div>';
+    return;
+  }
+  const ordered = [...voiceNotes].sort((a, b) => new Date(b.time) - new Date(a.time));
+  el.innerHTML = ordered.map((v) => {
+    const ts = formatDateTime(v.time);
+    return `<div class="voice-item">
+      <audio controls src="${v.data}"></audio>
+      <div class="vi-meta">${v.who}<br>${ts}</div>
+      <button class="vi-del" onclick="deleteVoiceNote('${v._key}')">✕</button>
+    </div>`;
+  }).join('');
+}
+
+// ── CYCLE TRACKER ──
+function addCycleEntry() {
+  const start = document.getElementById('cycle-start-input').value;
+  const end = document.getElementById('cycle-end-input').value;
+  if (!start) { showToast('Please pick a start date! 🌸'); return; }
+  pushItem('cyc', { start, end: end || '' });
+  document.getElementById('cycle-start-input').value = '';
+  document.getElementById('cycle-end-input').value = '';
+  showToast('🌸 Period logged!');
+}
+function deleteCycleEntry(key) {
+  removeItem('cyc', key);
+}
+function renderCycle() {
+  const el = document.getElementById('cycle-list');
+  if (!el) return;
+  if (!cycleRecords.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🌙</div><p>No records yet. Log the first one above!</p></div>';
+    document.getElementById('cycle-summary').style.display = 'none';
+    return;
+  }
+  // sort by actual start date (oldest first) for correct prediction math
+  const sortedByDate = [...cycleRecords].sort((a, b) => new Date(a.start) - new Date(b.start));
+  // newest first for display
+  const ordered = [...sortedByDate].reverse();
+  el.innerHTML = ordered.map((c) => {
+    const startStr = new Date(c.start).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    const endStr = c.end ? new Date(c.end).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
+    let lenStr = '';
+    if (c.end) {
+      const days = Math.round((new Date(c.end) - new Date(c.start)) / 86400000) + 1;
+      lenStr = `${days} day${days !== 1 ? 's' : ''}`;
+    }
+    return `<div class="cycle-log-item">
+      <span class="cli-icon">🌸</span>
+      <div class="cli-info">
+        <div class="cli-dates">${startStr}${endStr ? ' – ' + endStr : ''}</div>
+        ${lenStr ? `<div class="cli-len">${lenStr}</div>` : '<div class="cli-len">Ongoing / not ended</div>'}
+      </div>
+      <button onclick="deleteCycleEntry('${c._key}')" style="background:none;border:none;cursor:pointer;font-size:0.75rem;color:var(--text-soft)">✕</button>
+    </div>`;
+  }).join('');
+
+  // compute predictions if we have 2+ start dates
+  if (sortedByDate.length >= 2) {
+    const gaps = [];
+    for (let i = 1; i < sortedByDate.length; i++) {
+      const gap = Math.round((new Date(sortedByDate[i].start) - new Date(sortedByDate[i-1].start)) / 86400000);
+      if (gap > 0 && gap < 60) gaps.push(gap);
+    }
+    if (gaps.length) {
+      const avgLen = Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length);
+      const lastStart = new Date(sortedByDate[sortedByDate.length - 1].start);
+      const nextDate = new Date(lastStart.getTime() + avgLen * 86400000);
+      document.getElementById('cycle-summary').style.display = 'grid';
+      document.getElementById('cycle-avg-len').textContent = avgLen + ' days';
+      document.getElementById('cycle-next-date').textContent = nextDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    } else {
+      document.getElementById('cycle-summary').style.display = 'none';
+    }
+  } else {
+    document.getElementById('cycle-summary').style.display = 'none';
+  }
+}
+
+// ── EXPENSE TRACKER ──
+function switchExpenseTab(tab, btn) {
+  expenseTab = tab;
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('expense-shared-view').style.display = tab === 'shared' ? 'block' : 'none';
+  document.getElementById('expense-personal-view').style.display = tab === 'personal' ? 'block' : 'none';
+}
+function addSharedExpense() {
+  const title = document.getElementById('exp-title-input').value.trim();
+  const amount = parseFloat(document.getElementById('exp-amount-input').value);
+  const paidBy = document.getElementById('exp-paidby-input').value;
+  if (!title || !amount || amount <= 0) { showToast('Please fill in title and a valid amount! 🌸'); return; }
+  pushItem('se', { title, amount, paidBy, time: new Date().toISOString() });
+  document.getElementById('exp-title-input').value = '';
+  document.getElementById('exp-amount-input').value = '';
+  showToast('💰 Expense added!');
+}
+function deleteSharedExpense(key) {
+  removeItem('se', key);
+}
+function renderSharedExpenses() {
+  const el = document.getElementById('shared-expense-list');
+  if (!el) return;
+  const total = sharedExpenses.reduce((s, e) => s + e.amount, 0);
+  const rupamTotal = sharedExpenses.filter(e => e.paidBy === 'Rupam').reduce((s, e) => s + e.amount, 0);
+  const rishikaTotal = sharedExpenses.filter(e => e.paidBy === 'Rishika').reduce((s, e) => s + e.amount, 0);
+  document.getElementById('exp-total').textContent = '₹' + total.toLocaleString('en-IN');
+  document.getElementById('exp-rupam-share').textContent = '₹' + rupamTotal.toLocaleString('en-IN');
+  document.getElementById('exp-rishika-share').textContent = '₹' + rishikaTotal.toLocaleString('en-IN');
+  if (!sharedExpenses.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">💰</div><p>No shared expenses yet!</p></div>';
+    return;
+  }
+  const ordered = [...sharedExpenses].sort((a, b) => new Date(b.time) - new Date(a.time));
+  el.innerHTML = ordered.map((e) => {
+    const ts = formatDateTime(e.time);
+    return `<div class="expense-item">
+      <span class="ei-icon">${e.paidBy === 'Rupam' ? '💙' : '🌸'}</span>
+      <div class="ei-info">
+        <div class="ei-title">${escapeHtml(e.title)}</div>
+        <div class="ei-meta">Paid by ${e.paidBy} · ${ts}</div>
+      </div>
+      <div>
+        <div class="ei-amt">₹${e.amount.toLocaleString('en-IN')}</div>
+        <button class="ei-del" onclick="deleteSharedExpense('${e._key}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function switchWhoPersonalExpense(who, btn) {
+  if (loggedInAs && who !== loggedInAs) { showToast("🔒 This is the other person's private log"); return; }
+  currentWhoPersonalExpense = who;
+  btn.parentElement.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPersonalExpenses();
+}
+function addPersonalExpense() {
+  if (loggedInAs && currentWhoPersonalExpense !== loggedInAs) { showToast("🔒 This is the other person's private log"); return; }
+  const title = document.getElementById('exp-personal-title-input').value.trim();
+  const amount = parseFloat(document.getElementById('exp-personal-amount-input').value);
+  if (!title || !amount || amount <= 0) { showToast('Please fill in title and a valid amount! 🌸'); return; }
+  pushItem('pe/' + currentWhoPersonalExpense, { title, amount, time: new Date().toISOString() });
+  document.getElementById('exp-personal-title-input').value = '';
+  document.getElementById('exp-personal-amount-input').value = '';
+  showToast('💰 Added to your personal log!');
+}
+function deletePersonalExpense(key) {
+  removeItem('pe/' + currentWhoPersonalExpense, key);
+}
+function renderPersonalExpenses() {
+  const el = document.getElementById('personal-expense-list');
+  if (!el) return;
+  const list = personalExpenses[currentWhoPersonalExpense] || [];
+  const total = list.reduce((s, e) => s + e.amount, 0);
+  document.getElementById('exp-personal-total').textContent = '₹' + total.toLocaleString('en-IN');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">💰</div><p>No personal expenses logged yet!</p></div>';
+    return;
+  }
+  const ordered = [...list].sort((a, b) => new Date(b.time) - new Date(a.time));
+  el.innerHTML = ordered.map((e) => {
+    const ts = formatDateTime(e.time);
+    return `<div class="expense-item">
+      <span class="ei-icon">📝</span>
+      <div class="ei-info">
+        <div class="ei-title">${escapeHtml(e.title)}</div>
+        <div class="ei-meta">${ts}</div>
+      </div>
+      <div>
+        <div class="ei-amt">₹${e.amount.toLocaleString('en-IN')}</div>
+        <button class="ei-del" onclick="deletePersonalExpense('${e._key}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── UTIL ──
+// Maps the short login code (R/Ri) to the full name used inside saved records
+function loggedInFullName() {
+  return loggedInAs === 'R' ? 'Rupam' : loggedInAs === 'Ri' ? 'Rishika' : null;
+}
+// Consistent "Time, Date" stamp used across every record in the app (e.g. "9:00 AM, 30 June")
+function formatDateTime(iso) {
+  const d = new Date(iso);
+  const dateStr = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long' });
+  const timeStr = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
+  return `${timeStr}, ${dateStr}`;
+}
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+// Turns a Firebase object-of-objects into an array, keeping each item's real DB key as _key
+// (needed so deletes target the exact right item even if the list changed on the other device)
+function objToKeyedArray(obj) {
+  if (!obj) return [];
+  return Object.keys(obj).map(k => ({ ...obj[k], _key: k }));
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── FLOAT HEARTS ──
+function floatHeart(emoji, ev) {
+  const el = document.createElement('div');
+  el.className = 'heart-float';
+  el.textContent = emoji;
+  el.style.left = (ev.clientX - 12) + 'px';
+  el.style.top = (ev.clientY - 12) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1300);
+}
+
+// ── INIT ──
+// ── LOGIN ──
+const LOGIN_CODES = { R: '2004', Ri: '2006' };
+let loginPickedWho = null;
+let loggedInAs = null;
+
+function pickLoginWho(who, btn) {
+  loginPickedWho = who;
+  document.querySelectorAll('.login-who-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('login-error').textContent = '';
+  document.getElementById('login-code-input').focus();
+}
+function attemptLogin() {
+  const errEl = document.getElementById('login-error');
+  if (!loginPickedWho) { errEl.textContent = 'Please select who you are first 🌸'; return; }
+  const entered = document.getElementById('login-code-input').value.trim();
+  if (entered === LOGIN_CODES[loginPickedWho]) {
+    loggedInAs = loginPickedWho;
+    sessionStorage.setItem('loggedInAs', loginPickedWho);
+    enterApp(loginPickedWho);
+  } else {
+    errEl.textContent = '❌ Wrong code, try again';
+    document.getElementById('login-code-input').value = '';
+  }
+}
+// ── GREETING SCREEN ──
+function timeOfDayGreeting() {
+  const hour = new Date().toLocaleString('en-IN', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' });
+  const h = parseInt(hour, 10);
+  if (h >= 5 && h < 12)  return { phrase: 'Good morning', sub: 'May your morning be soft, warm, and full of little reasons to smile.' };
+  if (h >= 12 && h < 17) return { phrase: 'Good afternoon', sub: 'Hope the day is treating you gently. Take a small breath, you\'re doing great.' };
+  if (h >= 17 && h < 21) return { phrase: 'Good evening', sub: 'Hope today was kind to you. Come, rest a little, you\'re home now.' };
+  return { phrase: 'Good night', sub: 'Wherever you are, know that you are loved and thought of. Sleep well.' };
+}
+function showGreeting(who) {
+  const name = who === 'R' ? 'Rupam' : 'Rishika';
+  const { phrase, sub } = timeOfDayGreeting();
+  document.getElementById('greeting-title').innerHTML = `${phrase}, <span class="gn-name">${name}</span>`;
+  document.getElementById('greeting-sub').textContent = sub;
+  // sprinkle a quiet field of folded-hands emoji behind the card for the requested 🙏🏻 motif
+  const field = document.getElementById('greeting-emoji-field');
+  field.innerHTML = '🙏🏻'.repeat(30).split('').length ? Array(30).fill('<span>🙏🏻</span>').join('') : '';
+  const overlay = document.getElementById('greeting-overlay');
+  overlay.classList.add('show');
+  clearTimeout(window._greetTimer);
+  window._greetTimer = setTimeout(() => overlay.classList.remove('show'), 2600);
+}
+
+function enterApp(who) {
+  document.getElementById('login-overlay').style.display = 'none';
+  document.getElementById('logout-btn').style.display = 'block';
+  // default all the who-toggles to whoever just logged in, across every page
+  currentWho = who; currentWhoReaction = who; currentWhoMood = who; currentWhoSweet = who;
+  currentWhoNote = who; currentWhoJournal = who; currentWhoVoice = who; currentWhoPersonalExpense = who;
+  document.querySelectorAll('.who-toggle').forEach(toggle => {
+    const idx = who === 'R' ? 0 : 1;
+    const otherIdx = who === 'R' ? 1 : 0;
+    toggle.querySelectorAll('.who-btn').forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+      // lock the OTHER person's button so you can only ever compose as yourself
+      b.classList.toggle('locked', i === otherIdx);
+    });
+  });
+  const tag = document.getElementById('msg-sender-tag');
+  if (tag) tag.textContent = who === 'R' ? 'From Rupam to Rishika 💕' : 'From Rishika to Rupam 💙';
+  showGreeting(who);
+  requestNotifPermission();
+  setupPushNotifications(who);
+  load();
+  loadChat();
+}
+function logout() {
+  sessionStorage.removeItem('loggedInAs');
+  location.reload();
+}
+function checkExistingLogin() {
+  const saved = sessionStorage.getItem('loggedInAs');
+  if (saved === 'R' || saved === 'Ri') {
+    loggedInAs = saved;
+    enterApp(saved);
+  }
+}
+
+window.onload = () => { checkExistingLogin(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Rupam & Rishika",
+  "short_name": "R & R",
+  "description": "Our little world \u2728",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#211119",
+  "theme_color": "#3a1a28",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
